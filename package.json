@@ -1,0 +1,28 @@
+{
+  "name": "ai-recipe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "开放的中文 AI 电子菜谱",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "preview": "npm run preview -w apps/web",
+    "lint": "npm run lint -w apps/web",
+    "test": "vitest run",
+    "data:build": "node scripts/build-data.mjs",
+    "data:validate": "node scripts/validate-data.mjs",
+    "check": "npm run data:validate && npm test && npm run lint && npm run build"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "vitest": "^5.1.2"
+  }
+}
