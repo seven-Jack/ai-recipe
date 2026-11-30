@@ -32,6 +32,7 @@
 | [docs/research/landscape.md](docs/research/landscape.md) | 市面项目调研(GitHub、国内 App、海外 App) |
 | [docs/research/feature-matrix.md](docs/research/feature-matrix.md) | 功能对比矩阵与差异化定位 |
 | [docs/architecture.md](docs/architecture.md) | 模块、数据流、技术选型 |
+| [docs/design.md](docs/design.md) | 设计风格:Hello Kitty 风(原创素材) |
 | [docs/roadmap.md](docs/roadmap.md) | 分阶段路线图(骨架 → 血肉 → 打磨) |
 | [docs/adr/](docs/adr/) | 架构决策记录 |
 
