@@ -248,6 +248,12 @@ describe('streamChat', () => {
     expect(describeError(err)).toContain('invalid key')
   })
 
+  it('网络错误提示同时提到 Key 和跨域', () => {
+    const msg = describeError(new TypeError('Failed to fetch'))
+    expect(msg).toContain('Key')
+    expect(msg).toContain('浏览器')
+  })
+
   it('拒绝非 https 的远程地址', async () => {
     const run = async () => {
       for await (const _ of streamChat({ baseUrl: 'http://evil.example.com', apiKey: 'x', model: 'm' }, [])) void _

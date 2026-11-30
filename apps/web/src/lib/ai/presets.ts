@@ -51,7 +51,7 @@ export const PRESETS: Preset[] = [
     label: 'Ollama(本机)',
     baseUrl: 'http://localhost:11434/v1',
     model: 'qwen3:8b',
-    note: '不需要 Key。启动 Ollama 前要设置 OLLAMA_ORIGINS 为本站地址,否则浏览器会拦截。',
+    note: '不需要 Key。启动 Ollama 前要设置 OLLAMA_ORIGINS 为本站地址;第一次连接时浏览器会询问是否允许访问本机设备,选「允许」。',
   },
   { id: 'custom', label: '自定义(OpenAI 兼容接口)', baseUrl: '', model: '' },
 ]

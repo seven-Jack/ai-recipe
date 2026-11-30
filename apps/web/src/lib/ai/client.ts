@@ -121,7 +121,7 @@ export function describeError(e: unknown): string {
     }
   }
   if (e instanceof TypeError) {
-    return '连不上接口。请检查网络和接口地址;也可能是这家服务不允许浏览器直接访问(跨域限制)。'
+    return '连不上接口。请检查网络、接口地址和 Key:有的服务商(如 OpenAI)Key 错误时浏览器只会显示连接失败;也可能是这家服务不允许浏览器直接访问。'
   }
   return e instanceof Error ? e.message : String(e)
 }

@@ -32,7 +32,7 @@
 | 硅基流动(有免费模型) | `https://api.siliconflow.cn/v1` | `Qwen/Qwen3-8B` |
 | Kimi | `https://api.moonshot.cn/v1` | `kimi-k2.6` |
 | OpenAI | `https://api.openai.com/v1` | 获取列表后选择 |
-| Ollama(本机) | `http://localhost:11434/v1` | `qwen3:8b`,需设置 `OLLAMA_ORIGINS=https://seven-jack.github.io` |
+| Ollama(本机) | `http://localhost:11434/v1` | `qwen3:8b`。需设置 `OLLAMA_ORIGINS=https://seven-jack.github.io`,浏览器询问能否访问本机时选允许 |
 
 上面几家都实测过允许浏览器直接调用(CORS)。智谱目前不允许,只能自己加一层代理。默认模型名是发布时(2026 年 11 月)的情况。
 

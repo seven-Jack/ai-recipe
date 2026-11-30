@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { describeError, listModels, streamChat } from '../lib/ai/client'
+import { AiError, describeError, listModels, streamChat } from '../lib/ai/client'
 import { PRESETS, PRESET_BY_ID } from '../lib/ai/presets'
 import { useDb } from '../lib/data'
 import { aiStore, toast, type AiSettings } from '../lib/state'
@@ -47,8 +47,15 @@ export function SettingsPage() {
   const test = () =>
     run(async () => {
       setStatus({ kind: 'info', text: '连接中…' })
+      const cfg = clean(form)
+      // 先查模型列表:有的服务商 Key 错误时对话接口不带跨域头,列表接口能给出明确的 401
+      try {
+        await listModels(cfg)
+      } catch (e) {
+        if (e instanceof AiError && (e.status === 401 || e.status === 403)) throw e
+      }
       let reply = ''
-      for await (const e of streamChat(clean(form), [{ role: 'user', content: '只回复一个字:喵' }])) {
+      for await (const e of streamChat(cfg, [{ role: 'user', content: '只回复一个字:喵' }])) {
         if (e.type === 'content') reply += e.text
       }
       setStatus({ kind: 'ok', text: `连接成功,模型回复:${reply.trim().slice(0, 40) || '(空)'}` })
